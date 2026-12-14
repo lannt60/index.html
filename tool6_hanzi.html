@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漢字部件拆解與易混淆字辨析</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 720px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #e67e22; }
+        h1 { color: #d35400; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #e67e22; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #d35400; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #d35400; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>✍️【自創工具 A】漢字部件拆解與易混淆字辨析</h1>
+    <p>針對 L2 學習者「漢字筆畫多、形近字容易寫錯」的痛點，快速生成部件記憶故事與辨析練習。</p>
+
+    <label>1. 輸入想教學或容易寫錯的漢字：</label>
+    <input type="text" id="chars" placeholder="例如：喝、渴、晴、睛、情、清">
+
+    <label>2. 學生常見寫錯或混淆的情況（選填）：</label>
+    <input type="text" id="mistake" placeholder="例如：把「喝」跟「渴」的部首搞混、少寫筆畫">
+
+    <button onclick="generateHanzi()">✨ 生成漢字記憶與辨析教案指令</button>
+
+    <label>生成結果：</label>
+    <textarea id="output" rows="11" readonly placeholder="點擊上方按鈕生成內容..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製內容</button>
+</div>
+
+<script>
+function generateHanzi() {
+    const chars = document.getElementById('chars').value.trim();
+    const mistake = document.getElementById('mistake').value.trim() || "形近字混淆與部首語意理解不清";
+
+    if (!chars) {
+        alert("請先輸入至少一個漢字！");
+        return;
+    }
+
+    const prompt = `你是一位專攻「華語漢字教學」的課程設計專家。針對外國華語學習者在【${chars}】等字上遇到的問題（常見狀況：${mistake}），請幫我產出以下教學輔助內容：
+
+1. 【部件拆解與部首意義】：將每個字拆解為部件／部首，說明部首與字義的關聯，幫助學生用邏輯而非死背來認字。
+2. 【趣味聯想記憶法】：為每個字設計一句簡短、有畫面感的記憶口訣或小故事（繁體中文＋注音/拼音提示）。
+3. 【形近字對比表】：將外形相似的字放在一起比較差異（部首不同處、讀音差異、常見搭配詞彙）。
+4. 【課堂快速辨析小測驗】：出 5 題選字填空題（附解答與解析），讓老師可直接拿來當課堂 3 分鐘小測驗。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
