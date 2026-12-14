@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生詞簡報製作提示詞生成器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 700px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { color: #2b5876; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #2b5876; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #4e4376; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .copy-btn:hover { background: #219150; }
+        .back { display: inline-block; margin-bottom: 15px; color: #2b5876; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>📝 生詞簡報製作提示詞生成器</h1>
+    <p>輸入本課生詞，一鍵產生可貼給 ChatGPT / Gamma / Claude 製作教學簡報的專業指令。</p>
+
+    <label>1. 學生華語程度（TBCL 等級）：</label>
+    <select id="level">
+        <option value="入門級 (Novice / TBCL 第1級)">入門級 (TBCL 第1級)</option>
+        <option value="基礎級 (Elementary / TBCL 第2級)">基礎級 (TBCL 第2級)</option>
+        <option value="進階級 (Intermediate / TBCL 第3-4級)">進階級 (TBCL 第3-4級)</option>
+        <option value="高階級 (Advanced / TBCL 第5-7級)">高階級 (TBCL 第5-7級)</option>
+    </select>
+
+    <label>2. 請輸入本課生詞（請用頓號或換行分隔）：</label>
+    <textarea id="vocab" rows="4" placeholder="例如：方便、交通、捷運、悠遊卡、迷路"></textarea>
+
+    <label>3. 學習者母語背景（用於註解與對比）：</label>
+    <input type="text" id="l1" value="英語 (English)" placeholder="例如：英語、日語、越南語">
+
+    <button onclick="generatePrompt()">✨ 生成簡報製作提示詞</button>
+
+    <label>生成結果（可直接複製使用）：</label>
+    <textarea id="output" rows="10" readonly placeholder="點擊上方按鈕生成提示詞..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製提示詞</button>
+</div>
+
+<script>
+function generatePrompt() {
+    const level = document.getElementById('level').value;
+    const vocab = document.getElementById('vocab').value.trim();
+    const l1 = document.getElementById('l1').value.trim();
+
+    if (!vocab) {
+        alert("請先輸入至少一個生詞！");
+        return;
+    }
+
+    const prompt = `你現在是一位擁有 15 年經驗的專業對外華語教師與教材設計師。請幫我為【${level}】的學生（母語背景：${l1}），設計一份「生詞教學簡報（PPT）」的完整逐頁大綱。
+
+【本課目標生詞】：
+${vocab}
+
+【每張投影片的設計規範】：
+1. 每個生詞獨立一頁（Slide），標題請包含：繁體漢字、漢語拼音（標註聲調）、詞性。
+2. 提供精準的【${l1}】釋義（需符合該生詞在本課語境中的常用義）。
+3. 設計 2 個貼近日常生活的「情境例句」（例句難度請嚴格控制在 ${level} 以內，不出現超綱生詞）。
+4. 提供 1 個「課堂師生互動提問（Q&A）」，引導學生用該生詞開口造句。
+5. 給予簡報排版與配圖建議（描述該放什麼情境照片能幫助學生秒懂詞義）。
+
+請用清晰的 Markdown 表格或分頁條列式呈現，方便我直接匯入簡報軟體製作。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("提示詞已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
