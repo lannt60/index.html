@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生詞示意表徵圖／影片生成器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 720px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { color: #2b5876; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #2b5876; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #4e4376; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #2b5876; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>🖼️ 生詞示意表徵圖／影片生成器</h1>
+    <p>將華語生詞轉化為適合 AI 繪圖或短影音生成的提示詞，讓抽象詞彙與動作變得直觀好懂。</p>
+
+    <label>1. 目標生詞：</label>
+    <input type="text" id="word" placeholder="例如：犹豫、收拾、热闹、赶不上">
+
+    <label>2. 希望生成的媒體類型：</label>
+    <select id="mediaType">
+        <option value="靜態教學插畫圖卡 (AI Image Prompt)">靜態教學插畫圖卡（適合做字卡/PPT）</option>
+        <option value="動態示範短影片 (AI Video Prompt)">動態示範短影片（適合動作/狀態/情境）</option>
+    </select>
+
+    <label>3. 視覺風格偏好：</label>
+    <select id="style">
+        <option value="clean flat vector illustration, educational flashcard style, bright colors, no text">簡約扁平插畫風（字卡風格、無文字干擾）</option>
+        <option value="warm 3D animation style, expressive character, soft lighting, no text">溫暖 3D 動畫風（表情生動、柔和光影）</option>
+        <option value="realistic candid photography, natural daily life scene">寫實生活攝影風（貼近真實日常）</option>
+    </select>
+
+    <button onclick="generateMediaPrompt()">✨ 生成視覺表徵提示詞</button>
+
+    <label>生成結果（可直接貼到 AI 繪圖／生影片工具）：</label>
+    <textarea id="output" rows="10" readonly placeholder="點擊上方按鈕生成提示詞..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製提示詞</button>
+</div>
+
+<script>
+function generateMediaPrompt() {
+    const word = document.getElementById('word').value.trim();
+    const mediaType = document.getElementById('mediaType').value;
+    const style = document.getElementById('style').value;
+
+    if (!word) {
+        alert("請先輸入目標生詞！");
+        return;
+    }
+
+    const prompt = `請幫我針對華語生詞「${word}」，設計【${mediaType}】的生成提示詞，目的是讓外國華語學習者看一眼就能理解詞義。
+
+請提供以下內容：
+1. 【中文畫面腳本】：說明主角、動作、表情與場景細節（避免依賴文字解釋，要靠畫面本身傳達「${word}」的意思）。
+2. 【英文 AI 生成 Prompt（可直接複製）】：包含主體動作、鏡頭運鏡（若是影片請加上鏡頭移動與時間變化）與風格設定：${style}。
+3. 【教學使用建議】：這張圖或這段影片在課堂上適合搭配哪種提問或猜詞活動？`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
