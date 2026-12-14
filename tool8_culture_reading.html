@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分級課文改寫與文化對比生成器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 720px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #e67e22; }
+        h1 { color: #d35400; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        textarea, select, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #e67e22; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #d35400; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #d35400; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>🌏【自創工具 C】分級課文改寫與文化對比生成器</h1>
+    <p>解決真實語料或新聞太難、缺乏文化脈絡的痛點，一鍵改寫為目標程度短文並補充跨文化討論題。</p>
+
+    <label>1. 貼上原始文章、新聞段落或課文：</label>
+    <textarea id="article" rows="5" placeholder="請貼上你想改寫的中文短文或新聞內容..."></textarea>
+
+    <label>2. 目標改寫程度：</label>
+    <select id="targetLevel">
+        <option value="基礎級（短句為主、高頻詞彙）">基礎級（短句為主、高頻詞彙）</option>
+        <option value="中級（完整段落、常用連接詞）">中級（完整段落、常用連接詞）</option>
+        <option value="中高級（保留較豐富詞彙與語篇銜接）">中高級（保留較豐富詞彙與語篇銜接）</option>
+    </select>
+
+    <label>3. 文化對比焦點（選填）：</label>
+    <input type="text" id="cultureFocus" placeholder="例如：送禮文化、飲食習慣、人際客套與直接表達">
+
+    <button onclick="generateReading()">✨ 生成分級課文與文化教案指令</button>
+
+    <label>生成結果：</label>
+    <textarea id="output" rows="11" readonly placeholder="點擊上方按鈕生成內容..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製內容</button>
+</div>
+
+<script>
+function generateReading() {
+    const article = document.getElementById('article').value.trim();
+    const targetLevel = document.getElementById('targetLevel').value;
+    const cultureFocus = document.getElementById('cultureFocus').value.trim() || "文本背後的生活習慣與跨文化差異";
+
+    if (!article) {
+        alert("請先貼上原始文章內容！");
+        return;
+    }
+
+    const prompt = `你是一位華語閱讀與跨文化教學設計師。請將以下原文改寫為【${targetLevel}】的華語閱讀文本，並設計文化延伸討論：
+
+【原文內容】：
+${article}
+
+請依序產出：
+1. 【分級改寫短文】：保留核心訊息，調整句長與詞彙難度至「${targetLevel}」，並附上重點生詞表（詞彙＋拼音＋簡明解釋）。
+2. 【閱讀理解檢核題】：設計 3 題是非題或簡答題，確認學生理解文本重點。
+3. 【跨文化對比與討論（焦點：${cultureFocus}）】：提出 2 個引導學生分享自己母國文化經驗的開放式問題，幫助培養跨文化敏感度。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
