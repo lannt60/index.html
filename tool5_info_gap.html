@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Gap 工作單生成器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 720px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { color: #2b5876; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #2b5876; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #4e4376; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #2b5876; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>🧩 Information Gap（資訊差）工作單生成器</h1>
+    <p>輸入課堂主題、生詞或語法點，自動生成學生 A、學生 B 互補資訊表與問答句型引導。</p>
+
+    <label>1. 課堂主題／情境：</label>
+    <input type="text" id="topic" placeholder="例如：週末行程安排、租屋找室友、台灣夜市美食推薦">
+
+    <label>2. 重點練習詞彙或語法（選填）：</label>
+    <input type="text" id="target" placeholder="例如：雖然...但是...、來不及、預約">
+
+    <label>3. 學生程度：</label>
+    <select id="level">
+        <option value="入門／基礎級">入門／基礎級</option>
+        <option value="中級">中級</option>
+        <option value="中高級以上">中高級以上</option>
+    </select>
+
+    <button onclick="generateInfoGap()">✨ 生成 Information Gap 工作單指令</button>
+
+    <label>生成結果（貼給 AI 即可產出可列印的 A/B 學習單）：</label>
+    <textarea id="output" rows="11" readonly placeholder="點擊上方按鈕生成內容..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製內容</button>
+</div>
+
+<script>
+function generateInfoGap() {
+    const topic = document.getElementById('topic').value.trim();
+    const target = document.getElementById('target').value.trim() || "本課重點句型與生詞";
+    const level = document.getElementById('level').value;
+
+    if (!topic) {
+        alert("請先輸入課堂主題！");
+        return;
+    }
+
+    const prompt = `你是一位擅長「任務型教學法（TBLT）」的華語老師。請為【${level}】學生設計一份「Information Gap（資訊差）雙人合作工作單」，主題為「${topic}」，需自然融入【${target}】。
+
+請輸出以下完整內容（可直接複製列印給學生）：
+1. 【活動說明與目標】：用簡單中文說明學生 A 與學生 B 如何透過提問、不能偷看對方紙張來完成任務。
+2. 【必備問答句型提示】：列出 3～4 組學生在互動時可以使用的問句與回答句型。
+3. 【學生 A 工作單（Student A Sheet）】：設計一張表格或清單，填入一半的資訊，另一半留白（標示 [？] 請問同學）。
+4. 【學生 B 工作單（Student B Sheet）】：設計對應的表格或清單，填入學生 A 缺少的資訊，並將學生 A 擁有的資訊留白（標示 [？] 請問同學）。
+5. 【教師核對解答表】：列出完整資訊，方便老師巡堂與最後全班核對。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
