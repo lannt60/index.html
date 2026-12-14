@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>華語聲調與輕聲變調診斷器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 720px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #e67e22; }
+        h1 { color: #d35400; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        textarea, input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #e67e22; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #d35400; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #d35400; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>🔊【自創工具 B】華語聲調與輕聲變調診斷器</h1>
+    <p>針對外國學習者「三聲連讀、一／不變調、輕聲」容易念平或念錯的痛點，產出語音教學與聽辨訓練提示詞。</p>
+
+    <label>1. 輸入要練習的華語詞彙或句子：</label>
+    <textarea id="sentence" rows="3" placeholder="例如：我很好、不想去、買水果、東西、漂亮"></textarea>
+
+    <label>2. 學生常出現的語音問題（選填）：</label>
+    <input type="text" id="issue" placeholder="例如：兩個三聲連在一起不會變調、輕聲念得太重">
+
+    <button onclick="generateToneGuide()">✨ 生成聲調與變調教學指令</button>
+
+    <label>生成結果：</label>
+    <textarea id="output" rows="11" readonly placeholder="點擊上方按鈕生成內容..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製內容</button>
+</div>
+
+<script>
+function generateToneGuide() {
+    const sentence = document.getElementById('sentence').value.trim();
+    const issue = document.getElementById('issue').value.trim() || "聲調起伏不夠明顯與變調規則不熟";
+
+    if (!sentence) {
+        alert("請先輸入詞彙或句子！");
+        return;
+    }
+
+    const prompt = `你是一位華語語音學與發音矯正教學專家。請針對以下華語語料【${sentence}】，考量學生常見問題（${issue}），幫我生成一份「聲調與變調教學指南」：
+
+1. 【原調 vs. 實際變調對照】：逐詞標註「原本聲調」與「實際連讀時的變調結果」（特別檢查三聲變調、一／不變調、輕聲與兒化/語氣詞變化）。
+2. 【發音矯正口訣與示範】：用簡單易懂的比喻（例如音高高低起伏、節奏輕重）說明老師在課堂上怎麼帶念。
+3. 【最小對比詞（Minimal Pairs）練習】：列出 4 組聲調不同但其他音節相似的詞彙，供老師做課堂「聽音辨調」訓練。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
