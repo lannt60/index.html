@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智慧華語備課整合系統</title>
+    <style>
+        :root {
+            --primary: #2b5876;
+            --secondary: #4e4376;
+            --accent: #e67e22;
+            --bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+        }
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        header p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .section-title {
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+            margin: 2.5rem 0 1.2rem 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .section-title.advanced {
+            border-left-color: var(--accent);
+            color: #d35400;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid var(--primary);
+        }
+        .card.advanced {
+            border-top-color: var(--accent);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .badge {
+            display: inline-block;
+            background: #e1ecf4;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .card.advanced .badge {
+            background: #fdebd0;
+            color: #d35400;
+        }
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.25rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .btn {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: var(--secondary);
+        }
+        .card.advanced .btn {
+            background: var(--accent);
+        }
+        .card.advanced .btn:hover {
+            background: #d35400;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 AI 智慧華語教學備課系統</h1>
+    <p>一站式整合工具箱：從生詞、語法到課堂互動，大幅減輕華語教師備課負擔</p>
+</header>
+
+<div class="container">
+    <!-- 基礎必備 5 項工具 -->
+    <h2 class="section-title">一、 基礎必備備課工具（5 項）</h2>
+    <div class="grid">
+        <div class="card">
+            <div>
+                <span class="badge">基礎工具 01</span>
+                <h3>生詞簡報提示詞生成器</h3>
+                <p>輸入本課生詞與學生程度，一鍵生成結構化 AI 提示詞，快速產出生詞教學投影片大綱與例句。</p>
+            </div>
+            <a href="tool1_vocab_ppt.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <span class="badge">基礎工具 02</span>
+                <h3>語法點簡報提示詞生成器</h3>
+                <p>針對特定華語語法點，自動生成包含「語法結構、語用情境、偏誤分析」的簡報設計指令。</p>
+            </div>
+            <a href="tool2_grammar_ppt.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <span class="badge">基礎工具 03</span>
+                <h3>生詞示意表徵圖/影片生成器</h3>
+                <p>將抽象或具體生詞轉化為精準的 AI 繪圖/影片提示詞，協助老師製作直觀的視覺化教學圖卡。</p>
+            </div>
+            <a href="tool3_visual_media.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <span class="badge">基礎工具 04</span>
+                <h3>教材比對資料庫 (國教院)</h3>
+                <p>串接國家教育研究院「臺灣華語文能力基準(TBCL)」查詢系統，快速檢索詞彙與語法等級。</p>
+            </div>
+            <a href="https://coerll.naer.edu.tw/" target="_blank" class="btn">前往國教院比對 ↗</a>
+        </div>
+
+        <div class="card">
+            <div>
+                <span class="badge">基礎工具 05</span>
+                <h3>Information Gap 工作單生成器</h3>
+                <p>輸入課文對話或情境主題，自動生成 A、B 兩版資訊不對等學習單，促進學生課堂真實溝通。</p>
+            </div>
+            <a href="tool5_info_gap.html" class="btn">開啟工具 →</a>
+        </div>
+    </div>
+
+    <!-- 進階自創 3 項工具 -->
+    <h2 class="section-title advanced">二、 進階自創輔助工具（解決 L2 學習痛點）</h2>
+    <div class="grid">
+        <div class="card advanced">
+            <div>
+                <span class="badge">自創工具 A｜漢字痛點</span>
+                <h3>漢字部件拆解與易混淆字辨析</h3>
+                <p>解決外國學生「寫錯字、分不清形近字」痛點，輸入漢字即可生成部件聯想記憶法與辨析練習。</p>
+            </div>
+            <a href="tool6_hanzi.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card advanced">
+            <div>
+                <span class="badge">自創工具 B｜語音聲調</span>
+                <h3>華語聲調與輕聲變調診斷器</h3>
+                <p>針對「一、不」變調與三聲連讀痛點，輸入句子自動標註正確聲調變化與發音教學提示。</p>
+            </div>
+            <a href="tool7_tones.html" class="btn">開啟工具 →</a>
+        </div>
+
+        <div class="card advanced">
+            <div>
+                <span class="badge">自創工具 C｜閱讀與文化</span>
+                <h3>分級課文改寫與文化對比生成器</h3>
+                <p>輸入任一文章，自動依 TBCL 程度改寫難度，並補充跨文化溝通背景知識，解決教材太難的痛點。</p>
+            </div>
+            <a href="tool8_culture_reading.html" class="btn">開啟工具 →</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    AI 華語教學系統開發專案 ｜ 本頁面依競賽規定採匿名設計
+</footer>
+
+</body>
+</html>
