@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>語法點簡報製作提示詞生成器</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; padding: 2rem; color: #333; }
+        .box { max-width: 700px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { color: #2b5876; margin-top: 0; }
+        label { display: block; font-weight: bold; margin: 15px 0 5px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        button { background: #2b5876; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; }
+        button:hover { background: #4e4376; }
+        .copy-btn { background: #27ae60; margin-top: 10px; }
+        .back { display: inline-block; margin-bottom: 15px; color: #2b5876; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>📐 語法點簡報製作提示詞生成器</h1>
+    <p>輸入目標語法句型，自動產出包含「語義、結構、語用情境、偏誤對比」的教學簡報指令。</p>
+
+    <label>1. 目標語法點／句型：</label>
+    <input type="text" id="grammar" placeholder="例如：把字句、雖然...但是...、連...都...">
+
+    <label>2. 學生華語程度：</label>
+    <select id="level">
+        <option value="入門級 (TBCL 第1級)">入門級 (TBCL 第1級)</option>
+        <option value="基礎級 (TBCL 第2級)">基礎級 (TBCL 第2級)</option>
+        <option value="進階級 (TBCL 第3-4級)">進階級 (TBCL 第3-4級)</option>
+        <option value="高階級 (TBCL 第5-7級)">高階級 (TBCL 第5-7級)</option>
+    </select>
+
+    <label>3. 教學情境主題（選填）：</label>
+    <input type="text" id="context" placeholder="例如：在餐廳點餐、討論週末計畫、抱怨交通">
+
+    <button onclick="generatePrompt()">✨ 生成語法簡報提示詞</button>
+
+    <label>生成結果（可直接複製使用）：</label>
+    <textarea id="output" rows="11" readonly placeholder="點擊上方按鈕生成提示詞..."></textarea>
+    <button class="copy-btn" onclick="copyText()">📋 一鍵複製提示詞</button>
+</div>
+
+<script>
+function generatePrompt() {
+    const grammar = document.getElementById('grammar').value.trim();
+    const level = document.getElementById('level').value;
+    const context = document.getElementById('context').value.trim() || "日常生活通用情境";
+
+    if (!grammar) {
+        alert("請先輸入語法點！");
+        return;
+    }
+
+    const prompt = `你是一位專精於「漢語教學語法」的資深華語教師。請針對【${level}】的學習者，設計一份教授語法點「${grammar}」的教學簡報（PPT）分頁內容，情境設定在【${context}】。
+
+請依照華語教學「導入 → 呈現 → 練習 → 產出」的步驟，規劃以下 6 張投影片內容：
+- 【Slide 1 情境導入】：設計一個有畫面感的對話或小故事，自然帶出「${grammar}」，讓學生先體會語意。
+- 【Slide 2 句型結構公式】：用色塊或符號拆解「${grammar}」的語法結構公式（例如：主語 + 副詞 + 動詞...），並標註肯定、否定、疑問形式。
+- 【Slide 3 語用功能說明】：用白話易懂的方式解釋「什麼時候該用這個句型？它傳達了什麼語氣？」。
+- 【Slide 4 常見偏誤預警】：列出外國學生使用「${grammar}」最常犯的 2 個錯誤句子（標示 ❌），並給出正確改法（標示 ✅）與原因說明。
+- 【Slide 5 機械性與意義性練習】：設計 3 題「看圖/情境完成句子」的課堂練習題。
+- 【Slide 6 溝通式任務活動】：設計一個 3 分鐘的雙人對話任務，讓學生必須使用「${grammar}」才能完成。`;
+
+    document.getElementById('output').value = prompt;
+}
+
+function copyText() {
+    const out = document.getElementById('output');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("提示詞已複製到剪貼簿！");
+}
+</script>
+</body>
+</html>
