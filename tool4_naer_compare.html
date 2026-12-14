@@ -13,7 +13,7 @@
             line-height: 1.6;
         }
         .box {
-            max-width: 780px;
+            max-width: 820px;
             margin: 0 auto;
             background: #ffffff;
             padding: 2rem;
@@ -33,31 +33,52 @@
             margin-top: 0;
             font-size: 1.6rem;
         }
-        .link-grid {
+        .link-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 12px;
-            margin: 1.2rem 0 1.8rem;
+            margin: 1rem 0;
         }
-        .ext-btn {
+        .link-btn {
             display: block;
             text-align: center;
             background: #2b5876;
             color: #ffffff;
             text-decoration: none;
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-radius: 8px;
             font-weight: bold;
             transition: background 0.2s;
         }
-        .ext-btn:hover {
+        .link-btn:hover {
             background: #4e4376;
         }
-        .ext-btn.secondary {
+        .link-btn.alt {
             background: #1f7a8c;
         }
-        .ext-btn.secondary:hover {
+        .link-btn.alt:hover {
             background: #155966;
+        }
+        .small-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .small-btn {
+            background: #eef3f7;
+            color: #2b5876;
+            border: 1px solid #cbd5e1;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: auto;
+            margin-top: 0;
+        }
+        .small-btn:hover {
+            background: #dce6ef;
         }
         label {
             display: block;
@@ -73,7 +94,7 @@
             box-sizing: border-box;
             font-family: inherit;
         }
-        button {
+        button.main-btn {
             background: #2b5876;
             color: #ffffff;
             border: none;
@@ -85,20 +106,28 @@
             width: 100%;
             margin-top: 14px;
         }
-        button:hover {
+        button.main-btn:hover {
             background: #4e4376;
         }
-        .copy-btn {
+        button.copy-btn {
             background: #27ae60;
+            color: #ffffff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
             margin-top: 10px;
         }
-        .copy-btn:hover {
+        button.copy-btn:hover {
             background: #219150;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 12px;
+            margin-top: 14px;
             font-size: 0.95rem;
         }
         th, td {
@@ -110,14 +139,30 @@
             background: #eef3f7;
             color: #2b5876;
         }
-        .note {
+        .tag-in {
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .tag-out {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .tip {
             background: #f8fafc;
             border-left: 4px solid #2b5876;
-            padding: 10px 14px;
+            padding: 12px 14px;
             border-radius: 4px;
             font-size: 0.92rem;
-            color: #555;
-            margin-top: 1rem;
+            color: #475569;
+            margin-top: 1.2rem;
         }
     </style>
 </head>
@@ -125,103 +170,135 @@
 <div class="box">
     <a href="index.html" class="back">← 返回備課系統首頁</a>
     <h1>🔎 教材比對資料庫（國教院等級比對工具）</h1>
-    <p>可直接前往國家教育研究院（國教院）相關網站查詢華語詞彙與等級基準，並整理待比對詞彙與 AI 等級評估提示詞。</p>
+    <p>提供國家教育研究院相關連結，並可直接在網頁上比對「基準／參考詞彙清單」與「待測教材詞彙」的收錄與難度差異。</p>
 
-    <label>1. 直接前往國家教育研究院（國教院）網站：</label>
-    <div class="link-grid">
-        <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener noreferrer" class="ext-btn">
+    <label>1. 國家教育研究院網站連結：</label>
+    <div class="link-row">
+        <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener noreferrer" class="link-btn">
             國家教育研究院首頁 ↗
         </a>
-        <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener noreferrer" class="ext-btn secondary">
-            國教院華語文能力基準／教材資源 ↗
+        <a href="https://www.google.com/search?q=%E5%9C%8B%E5%AE%B6%E6%95%99%E8%82%B2%E7%A0%94%E7%A9%B6%E9%99%A2+%E8%8F%AF%E8%AA%9E%E6%96%87%E8%83%BD%E5%8A%9B%E5%9F%BA%E6%BA%96" target="_blank" rel="noopener noreferrer" class="link-btn alt">
+            搜尋國教院華語能力基準 ↗
         </a>
     </div>
+    <div class="small-actions">
+        <button type="button" class="small-btn" onclick="copyTextValue('https://www.naer.edu.tw/', '已複製國教院首頁網址')">
+            複製國教院網址
+        </button>
+    </div>
 
-    <label>2. 輸入要比對等級的生詞或教材詞彙（以頓號、逗號、空白或換行分隔）：</label>
-    <textarea id="wordInput" rows="3" placeholder="例如：方便、交通、捷運、悠遊卡、雖然、但是"></textarea>
+    <label>2. 基準／參考等級詞彙清單（例如：國教院等級詞彙或前一冊生詞）：</label>
+    <textarea id="refWords" rows="2" placeholder="例如：你好、謝謝、老師、學生、喝茶、看書、捷運、方便"></textarea>
 
-    <label>3. 目標比對教材／等級基準：</label>
-    <select id="standard">
-        <option value="國家教育研究院 臺灣華語文能力基準 (TBCL)">國家教育研究院 臺灣華語文能力基準 (TBCL)</option>
-        <option value="課堂自編教材 vs. 國教院等級基準">課堂自編教材 vs. 國教院等級基準</option>
-        <option value="多本華語教材詞彙難度對照">多本華語教材詞彙難度對照</option>
-    </select>
+    <label>3. 待比對教材詞彙清單（例如：新課文或自編教材生詞）：</label>
+    <textarea id="targetWords" rows="3" placeholder="例如：方便、捷運、悠遊卡、雖然、但是、預約、猶豫"></textarea>
 
-    <button onclick="buildComparison()">📊 整理詞彙清單並產生比對提示詞</button>
+    <label>4. 目標華語等級／基準說明：</label>
+    <input type="text" id="levelGoal" value="國家教育研究院 華語文等級基準比對" placeholder="例如：TBCL 基礎級、A2 階段">
 
-    <div id="tableArea"></div>
+    <button type="button" class="main-btn" onclick="runCompare()">📊 開始比對詞彙與產生等級分析提示詞</button>
 
-    <label>比對輔助提示詞（可貼給 AI 協助整理等級初稿，並至國教院網站複核）：</label>
-    <textarea id="promptOutput" rows="8" readonly placeholder="點擊上方按鈕後，這裡會產生比對提示詞..."></textarea>
-    <button class="copy-btn" onclick="copyPrompt()">📋 一鍵複製比對提示詞</button>
+    <div id="compareResult"></div>
 
-    <div class="note">
-        💡 提醒：實際正式等級認定請以國家教育研究院官方公布之最新資料為準；若上方連結因國教院網站改版或網路限制無法開啟，可先點「國家教育研究院首頁」再從站內搜尋。
+    <label>比對分析提示詞（可貼給 AI 協助整理等級初稿，再與國教院資料對照）：</label>
+    <textarea id="aiPrompt" rows="8" readonly placeholder="點擊上方按鈕後，這裡會產生比對提示詞..."></textarea>
+    <button type="button" class="copy-btn" onclick="copyPrompt()">📋 一鍵複製比對提示詞</button>
+
+    <div class="tip">
+        <strong>如果國教院網頁打不開怎麼辦？</strong><br>
+        • 可能是該網站暫時維護、連線逾時或學校網路／瀏覽器阻擋。<br>
+        • 你可以先點「複製國教院網址」貼到其他瀏覽器開開看，或先用下方的「詞彙比對」與「AI 等級分析提示詞」完成備課比對。
     </div>
 </div>
 
 <script>
-function buildComparison() {
-    const raw = document.getElementById('wordInput').value.trim();
-    const standard = document.getElementById('standard').value;
-
-    if (!raw) {
-        alert("請先輸入至少一個詞彙！");
-        return;
-    }
-
-    const words = raw
+function parseWords(text) {
+    return text
         .split(/[,，、\s\n]+/)
         .map(w => w.trim())
         .filter(w => w.length > 0);
+}
 
-    let rowsHtml = `
-        <label>待比對詞彙清單（共 ${words.length} 個）：</label>
+function runCompare() {
+    const refList = parseWords(document.getElementById('refWords').value);
+    const targetList = parseWords(document.getElementById('targetWords').value);
+    const goal = document.getElementById('levelGoal').value.trim() || "華語文等級基準比對";
+
+    if (targetList.length === 0) {
+        alert("請先在「待比對教材詞彙清單」輸入至少一個詞彙！");
+        return;
+    }
+
+    const refSet = new Set(refList);
+    const uniqueTargets = [...new Set(targetList)];
+
+    let matchedCount = 0;
+    let rows = `
+        <label>比對結果（共 ${uniqueTargets.length} 個詞彙）：</label>
         <table>
             <thead>
                 <tr>
-                    <th>序號</th>
                     <th>詞彙</th>
                     <th>字數</th>
-                    <th>國教院網站查詢動作</th>
+                    <th>與參考清單比對狀態</th>
                 </tr>
             </thead>
             <tbody>
     `;
 
-    words.forEach((word, idx) => {
-        rowsHtml += `
+    uniqueTargets.forEach(word => {
+        const isInRef = refSet.has(word);
+        if (isInRef) matchedCount++;
+        rows += `
             <tr>
-                <td>${idx + 1}</td>
                 <td><strong>${escapeHtml(word)}</strong></td>
                 <td>${word.length} 字</td>
-                <td>前往國教院網站查詢「${escapeHtml(word)}」等級</td>
+                <td>
+                    ${isInRef
+                        ? '<span class="tag-in">已出現在參考清單</span>'
+                        : '<span class="tag-out">未在參考清單（需重點確認等級）</span>'}
+                </td>
             </tr>
         `;
     });
 
-    rowsHtml += `</tbody></table>`;
-    document.getElementById('tableArea').innerHTML = rowsHtml;
+    rows += `</tbody></table>`;
+    document.getElementById('compareResult').innerHTML = rows;
 
-    const prompt = `請協助我針對以下華語詞彙進行「${standard}」的初步等級分類與備課難度評估（請明確標註哪些屬於初步推估，需再至國教院官方網站核對）：
+    const unmatched = uniqueTargets.filter(w => !refSet.has(w));
+    const prompt = `請協助我針對【${goal}】進行以下華語詞彙的等級與教材難度比對（請標註哪些為初步推估，需再與國教院官方資料核對）：
 
-待比對詞彙：${words.join("、")}
+1. 待比對詞彙：${uniqueTargets.join("、")}
+2. 參考清單已出現詞彙（${matchedCount} 個）：${refList.filter(w => uniqueTargets.includes(w)).join("、") || "無"}
+3. 未在參考清單詞彙（${unmatched.length} 個）：${unmatched.join("、") || "無"}
 
-請幫我整理成表格，包含：
-1. 詞彙
-2. 推估難易度（入門／基礎／進階／高階）
-3. 教學備註（是否為合成詞、多義詞或易混淆詞）
-4. 建議搭配的教學活動`;
+請幫我整理成表格，列出每個詞彙的「推估等級」、「字數與結構特徵」以及「教學建議」。`;
 
-    document.getElementById('promptOutput').value = prompt;
+    document.getElementById('aiPrompt').value = prompt;
 }
 
 function copyPrompt() {
-    const out = document.getElementById('promptOutput');
-    if (!out.value) return;
-    out.select();
-    document.execCommand('copy');
-    alert("比對提示詞已複製到剪貼簿！");
+    const el = document.getElementById('aiPrompt');
+    if (!el.value) return;
+    copyTextValue(el.value, "比對提示詞已複製到剪貼簿！");
+}
+
+function copyTextValue(text, message) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert(message)).catch(() => fallbackCopy(text, message));
+    } else {
+        fallbackCopy(text, message);
+    }
+}
+
+function fallbackCopy(text, message) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    alert(message);
 }
 
 function escapeHtml(str) {
