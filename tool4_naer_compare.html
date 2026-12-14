@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教材比對資料庫（國教院等級比對工具）</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background: #f4f7f6;
+            padding: 2rem;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        .box {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid #2b5876;
+        }
+        .back {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #2b5876;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        h1 {
+            color: #2b5876;
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 1.2rem 0 1.8rem;
+        }
+        .ext-btn {
+            display: block;
+            text-align: center;
+            background: #2b5876;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .ext-btn:hover {
+            background: #4e4376;
+        }
+        .ext-btn.secondary {
+            background: #1f7a8c;
+        }
+        .ext-btn.secondary:hover {
+            background: #155966;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 14px 0 6px;
+        }
+        textarea, input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        button {
+            background: #2b5876;
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 14px;
+        }
+        button:hover {
+            background: #4e4376;
+        }
+        .copy-btn {
+            background: #27ae60;
+            margin-top: 10px;
+        }
+        .copy-btn:hover {
+            background: #219150;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        th, td {
+            border: 1px solid #dfe6e9;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th {
+            background: #eef3f7;
+            color: #2b5876;
+        }
+        .note {
+            background: #f8fafc;
+            border-left: 4px solid #2b5876;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            color: #555;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <a href="index.html" class="back">← 返回備課系統首頁</a>
+    <h1>🔎 教材比對資料庫（國教院等級比對工具）</h1>
+    <p>可直接前往國家教育研究院（國教院）相關網站查詢華語詞彙與等級基準，並整理待比對詞彙與 AI 等級評估提示詞。</p>
+
+    <label>1. 直接前往國家教育研究院（國教院）網站：</label>
+    <div class="link-grid">
+        <a href="https://www.naer.edu.tw/" target="_blank" rel="noopener noreferrer" class="ext-btn">
+            國家教育研究院首頁 ↗
+        </a>
+        <a href="https://coerll.naer.edu.tw/" target="_blank" rel="noopener noreferrer" class="ext-btn secondary">
+            國教院華語文能力基準／教材資源 ↗
+        </a>
+    </div>
+
+    <label>2. 輸入要比對等級的生詞或教材詞彙（以頓號、逗號、空白或換行分隔）：</label>
+    <textarea id="wordInput" rows="3" placeholder="例如：方便、交通、捷運、悠遊卡、雖然、但是"></textarea>
+
+    <label>3. 目標比對教材／等級基準：</label>
+    <select id="standard">
+        <option value="國家教育研究院 臺灣華語文能力基準 (TBCL)">國家教育研究院 臺灣華語文能力基準 (TBCL)</option>
+        <option value="課堂自編教材 vs. 國教院等級基準">課堂自編教材 vs. 國教院等級基準</option>
+        <option value="多本華語教材詞彙難度對照">多本華語教材詞彙難度對照</option>
+    </select>
+
+    <button onclick="buildComparison()">📊 整理詞彙清單並產生比對提示詞</button>
+
+    <div id="tableArea"></div>
+
+    <label>比對輔助提示詞（可貼給 AI 協助整理等級初稿，並至國教院網站複核）：</label>
+    <textarea id="promptOutput" rows="8" readonly placeholder="點擊上方按鈕後，這裡會產生比對提示詞..."></textarea>
+    <button class="copy-btn" onclick="copyPrompt()">📋 一鍵複製比對提示詞</button>
+
+    <div class="note">
+        💡 提醒：實際正式等級認定請以國家教育研究院官方公布之最新資料為準；若上方連結因國教院網站改版或網路限制無法開啟，可先點「國家教育研究院首頁」再從站內搜尋。
+    </div>
+</div>
+
+<script>
+function buildComparison() {
+    const raw = document.getElementById('wordInput').value.trim();
+    const standard = document.getElementById('standard').value;
+
+    if (!raw) {
+        alert("請先輸入至少一個詞彙！");
+        return;
+    }
+
+    const words = raw
+        .split(/[,，、\s\n]+/)
+        .map(w => w.trim())
+        .filter(w => w.length > 0);
+
+    let rowsHtml = `
+        <label>待比對詞彙清單（共 ${words.length} 個）：</label>
+        <table>
+            <thead>
+                <tr>
+                    <th>序號</th>
+                    <th>詞彙</th>
+                    <th>字數</th>
+                    <th>國教院網站查詢動作</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    words.forEach((word, idx) => {
+        rowsHtml += `
+            <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${escapeHtml(word)}</strong></td>
+                <td>${word.length} 字</td>
+                <td>前往國教院網站查詢「${escapeHtml(word)}」等級</td>
+            </tr>
+        `;
+    });
+
+    rowsHtml += `</tbody></table>`;
+    document.getElementById('tableArea').innerHTML = rowsHtml;
+
+    const prompt = `請協助我針對以下華語詞彙進行「${standard}」的初步等級分類與備課難度評估（請明確標註哪些屬於初步推估，需再至國教院官方網站核對）：
+
+待比對詞彙：${words.join("、")}
+
+請幫我整理成表格，包含：
+1. 詞彙
+2. 推估難易度（入門／基礎／進階／高階）
+3. 教學備註（是否為合成詞、多義詞或易混淆詞）
+4. 建議搭配的教學活動`;
+
+    document.getElementById('promptOutput').value = prompt;
+}
+
+function copyPrompt() {
+    const out = document.getElementById('promptOutput');
+    if (!out.value) return;
+    out.select();
+    document.execCommand('copy');
+    alert("比對提示詞已複製到剪貼簿！");
+}
+
+function escapeHtml(str) {
+    return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+</script>
+</body>
+</html>
